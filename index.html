@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💍</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to top, #89f7fe, #66a6ff);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    margin-top: 80px;
+}
+
+/* Bigger ring */
+.ring {
+    width: 260px;
+    height: auto;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.text {
+    font-size: 24px;
+    color: white;
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+/* Buttons */
+button {
+    font-size: 18px;
+    padding: 10px 22px;
+    margin: 25px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.yes {
+    background-color: #28a745;
+    color: white;
+}
+
+.no {
+    background-color: #dc3545;
+    color: white;
+    position: relative;
+}
+
+/* Hidden message */
+.custom-text {
+    display: none;
+    margin-top: 25px;
+    font-size: 20px;
+    color: white;
+    font-weight: bold;
+}
+
+/* Floating Stickers */
+.sticker {
+    position: fixed;
+    width: 70px;
+    height: auto;
+    animation: floatSticker 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.s1 { top: 10%; left: 5%; }
+.s2 { bottom: 15%; right: 10%; }
+.s3 { top: 40%; right: 5%; }
+
+@keyframes floatSticker {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Song (60–85 seconds) -->
+<iframe id="music" width="0" height="0"
+src="https://www.youtube.com/embed/8xg3vE8Ie_E?start=60&end=85"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<div class="container">
+
+<!-- Stickers -->
+<img src="sticker1.png" class="sticker s1">
+<img src="sticker2.png" class="sticker s2">
+<img src="sticker3.png" class="sticker s3">
+
+<!-- Ring -->
+<img src="ring.png" class="ring">
+
+<div class="text">Will you be mine forever? 💙</div>
+
+<button class="yes" onclick="handleClick()">Yes 💖</button>
+<button class="no" onmouseover="runAway(this)" onclick="handleClick()">No 😏</button>
+
+<div id="custom-text" class="custom-text">
+Now you have to handle this paglu overthinker 10/10 self-obsessed baddie for life, you've no choice 💍
+</div>
+
+</div>
+
+<script>
+function handleClick() {
+    document.getElementById("custom-text").style.display = "block";
+    let music = document.getElementById("music");
+    music.src += "&autoplay=1";
+}
+
+function runAway(button) {
+    button.style.position = "absolute";
+    button.style.top = Math.random() * 70 + "vh";
+    button.style.left = Math.random() * 70 + "vw";
+}
+</script>
+
+</body>
+</html>
